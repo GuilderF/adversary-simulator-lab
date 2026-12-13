@@ -117,7 +117,7 @@ echo ""
 # Verificar rota
 if ! ping -c1 -W2 192.168.56.2 &>/dev/null; then
     warn "Sem rota para 192.168.56.0/24 — adicionando..."
-    sudo ip route add 192.168.56.0/24 via 192.168.15.250 2>/dev/null || true
+    sudo ip route add 192.168.56.0/24 via "${LAB_GATEWAY:-192.168.56.254}" 2>/dev/null || true # EXEMPLO ficticio - defina LAB_GATEWAY
 fi
 
 cycle=1
