@@ -1,0 +1,51 @@
+{
+  "_nota": "EXEMPLO ficticio (192.168.56.0/24, exemplo.lab) - ajuste IPs, dominio e VMIDs ao seu laboratorio autorizado", "targets": [
+    {
+      "ip": "192.168.56.10",
+      "vmid": 101,
+      "name": "dc01",
+      "os": "linux-samba",
+      "type": "windows-ad",
+      "ports": [22, 80, 88, 139, 445, 3389],
+      "domain": "exemplo.lab",
+      "notes": "Windows Server 2022 AD DC. Domain FQDN: exemplo.lab. NetBIOS: EXEMPLO. dc01.exemplo.lab in /etc/hosts."
+    },
+    {
+      "ip": "192.168.56.114",
+      "vmid": 102,
+      "name": "win11-01",
+      "os": "windows11",
+      "type": "windows-workstation",
+      "ports": [135, 5040, 7680],
+      "domain": "exemplo.lab",
+      "notes": "Windows 11 workstation, exemplo.lab member. Firewall blocks SMB/RDP — needs lateral movement from dc01 or manual firewall disable"
+    },
+    {
+      "ip": "192.168.56.1",
+      "vmid": 100,
+      "name": "opnsense",
+      "os": "freebsd",
+      "type": "web",
+      "ports": [80, 443],
+      "notes": "OPNsense firewall, web admin panel on 80/443."
+    },
+    {
+      "ip": "192.168.56.125",
+      "vmid": 103,
+      "name": "kali",
+      "os": "linux",
+      "type": "ssh",
+      "ports": [22],
+      "notes": "Kali Linux VM with SSH. Attacker machine — never target."
+    },
+    {
+      "ip": "192.168.56.136",
+      "vmid": 105,
+      "name": "wazuh-mgr",
+      "os": "linux",
+      "type": "ssh+wazuh",
+      "ports": [22, 1514, 1515],
+      "notes": "Wazuh SIEM manager. Ports 1514/1515 are agent syslog. SSH on 22."
+    }
+  ]
+}

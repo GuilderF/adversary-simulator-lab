@@ -1,0 +1,58 @@
+# Artefatos de engajamento e logs
+engagements.jsonl
+gui.log
+orq.log
+*.log
+
+# Arquivos de captura de rede (grandes/sensíveis)
+*.pcap
+*.pcapng
+
+# Outputs de ferramentas (gerados automaticamente)
+gobuster.txt
+masscan*.txt
+nmap*.txt
+theHarvester*.txt
+searchsploit.txt
+whatweb.txt
+output.txt
+scan.txt
+netstat
+dig
+dig71
+
+# Hydra state (binário grande)
+hydra.restore
+
+# Backups gerados em runtime
+*.bak-*
+*.bak
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Arquivos temporários de execução
+/tmp/
+asrep.txt
+loot/
+*.hash
+
+# Documentos de autorizacao (nunca versionar)
+autorizacao.pdf
+
+# Arquivo de escopo (local)
+# scope.txt listado abaixo
+
+# Arquivos pessoais/locais e segredos (nunca versionar)
+scope.txt
+MANUAL-LOCAL.md
+LEIA-ME.txt
+.env
+
+
+
+
+
