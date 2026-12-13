@@ -7,7 +7,7 @@ blobs. Aqui nenhum byte e copiado — o llama-server le o GGUF direto de MODEL_D
 (pendrive hoje, NFS do Raspberry Pi amanha) e mantem os pesos na VRAM.
 
 Uso:
-  python3 orchestrator.py                 # MODEL_DIR padrao = pendrive
+  python3 orchestrator.py                 # MODEL_DIR padrao = ./models
   MODEL_DIR=/mnt/pi/gguf python3 orchestrator.py
   python3 orchestrator.py --status
 
@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LLAMA = os.path.join(HERE, "llama", "llama-b12018")
 SERVER_BIN = os.path.join(LLAMA, "llama-server")
 
-MODEL_DIR = os.environ.get("MODEL_DIR", "/run/media/valhalascorp/PEND")
+MODEL_DIR = os.environ.get("MODEL_DIR", os.path.join(HERE, "models"))
 VULKAN_DEVICE = os.environ.get("VULKAN_DEVICE", "Vulkan1")   # Vulkan1 = RTX 3050; Vulkan0 = iGPU Intel
 LISTEN = int(os.environ.get("LISTEN_PORT", "11434"))
 UPSTREAM_PORT = int(os.environ.get("UPSTREAM_PORT", "8081"))
